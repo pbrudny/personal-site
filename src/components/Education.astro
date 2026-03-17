@@ -1,0 +1,32 @@
+---
+import type { Education } from '../data/resume';
+
+interface Props {
+  education: Education[];
+}
+
+const { education } = Astro.props;
+---
+
+<section id="education" class="py-14 px-6 bg-slate-50">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-2xl font-bold text-slate-900 mb-8">Education</h2>
+
+    <ul class="flex flex-col gap-6">
+      {education.map((entry) => (
+        <li class="flex flex-col gap-1 border-l-2 border-slate-200 pl-5">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <div>
+              <span class="font-semibold text-slate-900">{entry.institution}</span>
+              <span class="text-slate-500 mx-2">·</span>
+              <span class="text-slate-700">{entry.degree}</span>
+            </div>
+            <span class="text-sm text-slate-400 whitespace-nowrap">
+              {entry.startYear} – {entry.endYear}
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

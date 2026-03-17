@@ -1,0 +1,48 @@
+---
+import type { WorkExperience } from '../data/resume';
+
+interface Props {
+  experience: WorkExperience[];
+}
+
+const { experience } = Astro.props;
+
+function formatDate(date: string | null): string {
+  if (!date) return 'Present';
+  const [year, month] = date.split('-');
+  if (!month) return year;
+  const d = new Date(parseInt(year), parseInt(month) - 1);
+  return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+}
+---
+
+<section id="experience" class="py-14 px-6 bg-white">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-2xl font-bold text-slate-900 mb-8">Experience</h2>
+
+    <ul class="flex flex-col gap-8">
+      {experience.map((entry) => (
+        <li class="flex flex-col gap-1 border-l-2 border-slate-200 pl-5">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <div>
+              <span class="font-semibold text-slate-900">{entry.title}</span>
+              <span class="text-slate-500 mx-2">·</span>
+              <span class="text-slate-700">{entry.company}</span>
+            </div>
+            <span class="text-sm text-slate-400 whitespace-nowrap">
+              {formatDate(entry.startDate)} – {formatDate(entry.endDate)}
+            </span>
+          </div>
+
+          {entry.location && (
+            <p class="text-sm text-slate-400">{entry.location}</p>
+          )}
+
+          {entry.description && (
+            <p class="text-slate-600 mt-1 leading-relaxed">{entry.description}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
